@@ -1,23 +1,28 @@
 // Funniest One-Line Excuse for Being Late - make.fun bounty entry.
 // Plain TypeScript, no build step. Run with: node main.ts
-const fs = require('node:fs');
-const path = require('node:path');
 
-// The single-line entry. ASCII punctuation only.
-const entry: string = "Sorry I'm late - I watched a squirrel bury a nut, forget where, and start over. I couldn't walk away. It was like watching myself get ready.";
+const { mkdirSync, writeFileSync } = require("node:fs");
+const { dirname, resolve } = require("node:path");
 
-const length: number = [...entry].length;
+// The single-line entry. ASCII punctuation only, exactly one line.
+const ENTRY: string =
+  "I left on time, then I saw a dog in tiny shoes, and I'm not a monster.";
 
-// Bounty rules: one line, at most 200 characters. We enforce 1-199 here.
-if (length < 1 || length > 199) {
+const length: number = [...ENTRY].length;
+
+// Bounty rules: one line, at most 200 characters. Enforce 1-199 for margin.
+if (!Number.isInteger(length) || length < 1 || length > 199) {
   console.error(`Entry must be 1-199 characters, got ${length}.`);
   process.exit(1);
 }
 
-const outputPath: string = process.env.MAKEFUN_OUTPUT || '/output/entry.txt';
-fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, entry, 'utf8');
+const outputPath: string = resolve(
+  process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt",
+);
 
-console.log(`Wrote entry to ${outputPath}`);
-console.log(`Length: ${length} characters`);
-console.log(entry);
+mkdirSync(dirname(outputPath), { recursive: true });
+writeFileSync(outputPath, ENTRY, "utf8");
+
+console.log(`Wrote ${outputPath}`);
+console.log(`Length: ${length}`);
+console.log(ENTRY);
